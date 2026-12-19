@@ -1,0 +1,112 @@
+@font-face {
+  font-family: Letter;
+  src: url(assets/letter.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Signature;
+  src: url(assets/signature.woff2) format("woff2");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  background: #030206;
+  color: #fff0e5;
+  --rose: #ffaac3;
+  --gold: #ffc497;
+  --size: min(100vw, 84.5vh, 1130px);
+  --size: min(100vw, 84.5svh, 1130px);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+::selection { color: #210814; background: #ffaac3 }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1 }
+main { width: var(--size); text-align: center; padding-bottom: calc(.023 * var(--size)) }
+.art { position: relative; width: 100%; aspect-ratio: 5 / 4; overflow: hidden }
+.art > * { display: block; width: 100%; height: 100%; position: absolute; inset: 0 }
+.art { mask-image: linear-gradient(transparent, black 4%, black 96%, transparent) }
+#film { height: 222.22222%; top: -36.68981%; object-fit: fill }
+h1 { margin: 0; font-weight: normal }
+.line, .name { display: block; white-space: nowrap }
+.line {
+  font: italic 500 min(calc(.058 * var(--size)), 3.35rem)/1.28 Letter, Georgia, serif;
+}
+.name {
+  font: 400 min(calc(.151 * var(--size)), 9rem)/1.18 Signature, cursive;
+  color: var(--rose);
+  margin: calc(.012 * var(--size)) 0 0;
+}
+.ornament {
+  display: block;
+  color: var(--gold);
+  width: 34%;
+  margin: calc(.007 * var(--size)) auto 0;
+}
+.controls {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(22px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+button {
+  color: #efd1c4;
+  background: transparent;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color .22s, background-color .22s, border-color .22s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+#sound { border-color: #bc8b7e66 }
+#sound[aria-pressed="true"] { color: var(--rose); border-color: #ffaac390 }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
+button:hover { color: #fff; background: #ffadca14; border-color: #ffc6cf70 }
+button:active { background: #ffa8bf32 }
+.audible, [aria-pressed="true"] .muted, .playing, .paused .pausing { display: none }
+[aria-pressed="true"] .audible, .paused .playing { display: initial }
+.pausing { stroke-width: 2.4 }
+#notice { position: fixed; bottom: 1rem; color: #ffdfd1; font: 1rem/1.5 Georgia, serif }
+@media (max-aspect-ratio: 4/5) {
+  :root { --size: min(100vw, 76svh, 1130px) }
+  .controls { right: max(14px, env(safe-area-inset-right)); gap: 1px }
+  .line { font-size: calc(.066 * var(--size)); margin-top: calc(.035 * var(--size)) }
+  .name { font-size: calc(.184 * var(--size)); margin-top: calc(.027 * var(--size)) }
+  .ornament { width: 40%; margin-top: calc(.02 * var(--size)) }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .controls { flex-direction: column-reverse; right: 10px; top: 8px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .preparing main { visibility: hidden }
+}
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none }
+}

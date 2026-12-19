@@ -1,0 +1,6 @@
+numpy
+Pillow
+moderngl
+imageio-ffmpeg
+fonttools
+brotli

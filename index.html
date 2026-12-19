@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030206">
+  <meta name="robots" content="noindex, nofollow">
+  <title>For Minaye</title>
+  <meta name="description" content="A lotus that blooms for you.">
+  <meta property="og:title" content="For Minaye">
+  <meta property="og:description" content="A lotus that blooms for you.">
+  <meta property="og:image" content="https://kaisee-hub.github.io/lotus-for-minaye/assets/preview.jpg">
+  <meta property="og:image:alt" content="A green butterfly beside a pink lotus made of words.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/letter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/signature.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    document.documentElement.classList.add("preparing");
+    setTimeout(() => document.documentElement.classList.remove("preparing"), 3000);
+  </script>
+  <script src="lotus.js" defer></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main>
+    <div class="art" role="img" aria-label="A green butterfly scatters golden pixie dust that gathers into a closed lotus bud. The pink lotus opens, petal by petal, over rippling water. The petals are made of tiny words, and the gold center spells Minaye.">
+      <img class="still" src="assets/lotus.webp" width="1080" height="864" alt="">
+      <canvas id="flower" width="1080" height="864" hidden></canvas>
+      <video id="film" aria-hidden="true" preload="none" playsinline muted disablepictureinpicture hidden></video>
+    </div>
+    <h1><span class="line">I love you and I cherish you forever,</span> <span class="name">Minaye.</span></h1>
+    <svg class="ornament" viewBox="0 0 210 40" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="thread"><stop stop-color="#efb081" stop-opacity="0"/><stop offset="0.5" stop-color="#ffc995"/><stop offset="1" stop-color="#efb081" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path d="M3 20h83m38 0h83" stroke="url(#thread)" stroke-width=".85"/>
+      <path d="m83 20 3-2.2 3 2.2-3 2.2Zm38 0 3-2.2 3 2.2-3 2.2Z" fill="currentColor"/>
+      <path d="M105 28c-1.7-3.8-8-6.6-8-11a4.25 4.25 0 0 1 8-2 4.25 4.25 0 0 1 8 2c0 4.4-6.3 7.2-8 11Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.1"/>
+    </svg>
+  </main>
+  <div class="controls" role="group" aria-label="Playback" hidden>
+    <button id="replay" type="button" aria-label="Replay bloom" title="Replay bloom">
+      <svg viewBox="0 0 24 24"><path d="M3.5 11a8.5 8.5 0 1 1 2.7 7.25M3.5 5.5V11H9"/></svg>
+    </button>
+    <button id="pause" type="button" aria-label="Pause bloom" title="Pause bloom">
+      <svg viewBox="0 0 24 24"><path class="pausing" d="M8.5 5.5v13m7-13v13"/><path class="playing" d="M7 4.5 19 12 7 19.5Z"/></svg>
+    </button>
+    <button id="sound" type="button" aria-pressed="false" aria-label="Play music" title="Play music">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4.5v15L7 15H3Z"/><path class="muted" d="m16.5 9.5 5 5m0-5-5 5"/><path class="audible" d="M15.6 8.5a5.2 5.2 0 0 1 0 7M18.5 5a9.55 9.55 0 0 1 0 14"/></svg>
+    </button>
+  </div>
+  <audio id="score" preload="none" src="assets/nocturne.mp3" loop></audio>
+  <div id="notice" role="status"></div>
+</body>
+</html>

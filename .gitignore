@@ -1,0 +1,7 @@
+.work/
+.impeccable/
+__pycache__/
+*.pyc
+/Minaye.mp4
+PRODUCT.md
+DESIGN.md
